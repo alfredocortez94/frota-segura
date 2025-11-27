@@ -1,0 +1,55 @@
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card card-custom">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Novo Veículo</h4>
+                </div>
+                <div class="card-body">
+                    <form action="/veiculos" method="POST">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="placa" class="form-label">Placa</label>
+                                <input type="text" class="form-control" id="placa" name="placa" required
+                                    style="text-transform: uppercase;">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="renavam" class="form-label">Renavam</label>
+                                <input type="text" class="form-control" id="renavam" name="renavam" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="marca" class="form-label">Marca</label>
+                                <input type="text" class="form-control" id="marca" name="marca" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="modelo" class="form-label">Modelo</label>
+                                <input type="text" class="form-control" id="modelo" name="modelo" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label for="ano" class="form-label">Ano</label>
+                                <input type="number" class="form-control" id="ano" name="ano" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="cor" class="form-label">Cor</label>
+                                <input type="text" class="form-control" id="cor" name="cor" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="km_atual" class="form-label">KM Inicial</label>
+                                <input type="number" class="form-control" id="km_atual" name="km_atual" value="0"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="/veiculos" class="btn btn-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-success">Salvar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

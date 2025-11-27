@@ -1,0 +1,85 @@
+/* Sidebar */
+.sidebar {
+    width: 280px;
+}
+
+@media (max-width: 991.98px) {
+    .sidebar {
+        width: 100%;
+        /* Full width when in offcanvas */
+    }
+
+    .content {
+        padding: 15px;
+        /* Smaller padding on mobile */
+    }
+}
+
+/* Dashboard Cards */
+.card-custom {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease-in-out;
+}
+
+.card-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Stats Cards */
+.display-4 {
+    font-weight: 600;
+    font-size: 3rem;
+}
+
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2.5rem;
+        /* Smaller font on mobile */
+    }
+}
+
+/* Table Styling */
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Oil Change List */
+.oil-change-item {
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s;
+}
+
+.oil-change-item:last-child {
+    border-bottom: none;
+}
+
+.oil-change-item:hover {
+    background-color: #f8f9fa;
+}
+
+.plate-number {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.km-info {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+/* Quick Actions Buttons */
+.btn-quick-action {
+    padding: 1rem;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-quick-action:hover {
+    transform: translateX(5px);
+}

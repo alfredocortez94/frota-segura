@@ -1,0 +1,67 @@
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card card-custom border-success">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0"><i class="bi bi-arrow-left-circle me-2"></i>Registrar Chegada</h4>
+                </div>
+                <div class="card-body">
+                    <% if (movimentacoes.length===0) { %>
+                        <div class="alert alert-info">Não há veículos em rota no momento.</div>
+                        <% } else { %>
+                            <form action="/movimentacoes/chegada" method="POST" enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    <label for="id" class="form-label">Selecione a Movimentação em Aberto</label>
+                                    <select class="form-select" id="id" name="id" required onchange="updateInfo(this)">
+                                        <option value="">Selecione...</option>
+                                        <% movimentacoes.forEach(m=> { %>
+                                            <option value="<%= m.id %>" data-km="<%= m.km_saida %>">
+                                                <%= m.placa %> - <%= m.modelo %> (Motorista: <%= m.nome_motorista %>) -
+                                                            Saída: <%= m.km_saida %> km
+                                            </option>
+                                            <% }) %>
+                                    </select>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="km_chegada" class="form-label">KM Chegada</label>
+                                        <input type="number" class="form-control" id="km_chegada" name="km_chegada"
+                                            required>
+                                        <div class="form-text" id="km_hint">Deve ser maior que o KM de saída.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="fotos_avaria" class="form-label">Foto de Avaria (Opcional)</label>
+                                        <input class="form-control" type="file" id="fotos_avaria" name="fotos_avaria"
+                                            accept="image/*">
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="observacoes" class="form-label">Observações / Relato de Avaria</label>
+                                    <textarea class="form-control" id="observacoes" name="observacoes"
+                                        rows="3"></textarea>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-success btn-lg">Confirmar Chegada</button>
+                                </div>
+                            </form>
+                            <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateInfo(select) {
+        const option = select.options[select.selectedIndex];
+        const kmSaida = option.getAttribute('data-km');
+        const kmInput = document.getElementById('km_chegada');
+        if (kmSaida) {
+            kmInput.min = kmSaida;
+            document.getElementById('km_hint').innerText = `Deve ser maior que ${kmSaida} km.`;
+        }
+    }
+</script>

@@ -1,0 +1,240 @@
+<div class="container-fluid">
+    <h2 class="mb-4">Dashboard</h2>
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card card-custom bg-primary text-white h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Total de Veículos</h5>
+                    <p class="card-text display-4">
+                        <%= totalVeiculos %>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card card-custom bg-success text-white h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Veículos Disponíveis</h5>
+                    <p class="card-text display-4">
+                        <%= veiculosDisponiveis %>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card card-custom bg-warning text-dark h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Em Rota</h5>
+                    <p class="card-text display-4">
+                        <%= veiculosEmRota %>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card card-custom bg-danger text-white h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Em Manutenção</h5>
+                    <p class="card-text display-4">
+                        <%= veiculosManutencao %>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <!-- Gráficos (Movido para cima para destaque) -->
+        <div class="col-md-8 mb-4">
+            <div class="card card-custom h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-graph-up text-primary me-2"></i>Visão Geral da Frota</h5>
+                </div>
+                <div class="card-body px-4">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h6 class="text-muted mb-3">Top 5 Veículos (Gastos 30 dias)</h6>
+                            <canvas id="chartTopGastos"></canvas>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6 class="text-muted mb-3">Evolução de Gastos (6 Meses)</h6>
+                            <canvas id="chartEvolucao"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ações Rápidas (Lateral) -->
+        <div class="col-md-4 mb-4">
+            <div class="card card-custom h-100 bg-light">
+                <div class="card-header bg-transparent border-0 pt-4 px-4">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Ações Rápidas
+                    </h5>
+                </div>
+                <div class="card-body px-4 d-grid gap-3">
+                    <a href="/movimentacoes/saida"
+                        class="btn btn-white btn-quick-action shadow-sm d-flex align-items-center">
+                        <div class="bg-primary text-white rounded-circle p-2 me-3">
+                            <i class="bi bi-car-front-fill"></i>
+                        </div>
+                        <div class="text-start">
+                            <div class="fw-bold text-dark">Registrar Saída</div>
+                            <small class="text-muted">Iniciar rota</small>
+                        </div>
+                    </a>
+                    <a href="/movimentacoes/chegada"
+                        class="btn btn-white btn-quick-action shadow-sm d-flex align-items-center">
+                        <div class="bg-success text-white rounded-circle p-2 me-3">
+                            <i class="bi bi-check-lg"></i>
+                        </div>
+                        <div class="text-start">
+                            <div class="fw-bold text-dark">Registrar Chegada</div>
+                            <small class="text-muted">Finalizar rota</small>
+                        </div>
+                    </a>
+                    <a href="/abastecimentos/novo"
+                        class="btn btn-white btn-quick-action shadow-sm d-flex align-items-center">
+                        <div class="bg-warning text-dark rounded-circle p-2 me-3">
+                            <i class="bi bi-fuel-pump-fill"></i>
+                        </div>
+                        <div class="text-start">
+                            <div class="fw-bold text-dark">Novo Abastecimento</div>
+                            <small class="text-muted">Lançar gastos</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Próximas Trocas de Óleo (Full Width) -->
+        <div class="col-12 mb-4">
+            <div class="card card-custom">
+                <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>Manutenção
+                        Preventiva (Troca de Óleo)</h5>
+                    <span class="badge bg-light text-dark border">Próximos 5 Veículos</span>
+                </div>
+                <div class="card-body px-4 pb-4">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col" class="ps-3">Veículo</th>
+                                    <th scope="col">Modelo</th>
+                                    <th scope="col">KM Atual</th>
+                                    <th scope="col">Próxima Troca</th>
+                                    <th scope="col">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% if (proximasTrocas && proximasTrocas.length> 0) { %>
+                                    <% proximasTrocas.forEach(v=> {
+                                        const restante = v.km_proxima_troca_oleo - v.km_atual;
+                                        let statusClass = 'bg-success';
+                                        let statusText = 'OK';
+                                        if (restante < 500) { statusClass='bg-danger' ; statusText='Crítico' ; } else if
+                                            (restante < 1000) { statusClass='bg-warning text-dark' ;
+                                            statusText='Atenção' ; } %>
+                                            <tr>
+                                                <td class="ps-3 fw-bold">
+                                                    <%= v.placa %>
+                                                </td>
+                                                <td>
+                                                    <%= v.modelo %>
+                                                </td>
+                                                <td>
+                                                    <%= v.km_atual %> km
+                                                </td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="progress flex-grow-1 me-2"
+                                                            style="height: 6px; width: 100px;">
+                                                            <div class="progress-bar <%= statusClass %>"
+                                                                role="progressbar"
+                                                                style="width: <%= Math.max(0, Math.min(100, (1 - (restante / 10000)) * 100)) %>%;">
+                                                            </div>
+                                                        </div>
+                                                        <small class="text-muted">Faltam <%= restante %> km</small>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge <%= statusClass %> rounded-pill">
+                                                        <%= statusText %>
+                                                    </span></td>
+                                            </tr>
+                                            <% }) %>
+                                                <% } else { %>
+                                                    <tr>
+                                                        <td colspan="5" class="text-center py-4 text-muted">
+                                                            <i class="bi bi-check-circle display-6 d-block mb-2"></i>
+                                                            Nenhum veículo próximo da troca de óleo.
+                                                        </td>
+                                                    </tr>
+                                                    <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Dados vindos do Backend
+        const topGastosData = <% - JSON.stringify(charts.topGastos || []) %>;
+        const gastosMensaisData = <% - JSON.stringify(charts.gastosMensais || []) %>;
+
+        // Gráfico 1: Top Gastos (Barra)
+        if (topGastosData.length > 0) {
+            new Chart(document.getElementById('chartTopGastos'), {
+                type: 'bar',
+                data: {
+                    labels: topGastosData.map(d => d.placa),
+                    datasets: [{
+                        label: 'Gasto Total (R$)',
+                        data: topGastosData.map(d => d.total),
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        } else {
+            document.getElementById('chartTopGastos').parentElement.innerHTML = '<p class="text-center text-muted mt-5">Sem dados suficientes.</p>';
+        }
+
+        // Gráfico 2: Evolução Mensal (Linha)
+        if (gastosMensaisData.length > 0) {
+            new Chart(document.getElementById('chartEvolucao'), {
+                type: 'line',
+                data: {
+                    labels: gastosMensaisData.map(d => {
+                        const [ano, mes] = d.mes.split('-');
+                        return `${mes}/${ano}`;
+                    }),
+                    datasets: [{
+                        label: 'Total Gasto (R$)',
+                        data: gastosMensaisData.map(d => d.total),
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        } else {
+            document.getElementById('chartEvolucao').parentElement.innerHTML = '<p class="text-center text-muted mt-5">Sem dados suficientes.</p>';
+        }
+    </script>

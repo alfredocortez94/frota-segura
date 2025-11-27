@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frota Segura - Gestão de Frotas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background-color: #343a40;
+        }
+
+        .sidebar a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+        }
+
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .card-custom {
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Mobile Navbar -->
+    <nav class="navbar navbar-dark bg-dark d-lg-none p-3">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Frota Segura</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu"
+                aria-controls="sidebarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="d-flex h-100">
+        <!-- Sidebar (Offcanvas on mobile, static on desktop) -->
+        <div class="offcanvas-lg offcanvas-start bg-dark text-white sidebar" tabindex="-1" id="sidebarMenu"
+            aria-labelledby="sidebarMenuLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="sidebarMenuLabel">Frota Segura</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                    data-bs-target="#sidebarMenu" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body d-flex flex-column p-3 h-100">
+                <a href="/"
+                    class="d-none d-lg-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+                    <span class="fs-4">Frota Segura</span>
+                </a>
+                <hr class="d-none d-lg-block">
+
+                <ul class="nav nav-pills flex-column mb-auto">
+                    <li class="nav-item">
+                        <a href="/"
+                            class="nav-link <%= typeof page !== 'undefined' && page === 'dashboard' ? 'active' : 'text-white' %>"
+                            aria-current="page">
+                            <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                        </a>
+                    </li>
+
+                    <% if (user && (user.perfil==='admin' || user.perfil==='operador' )) { %>
+                        <li>
+                            <a href="/veiculos"
+                                class="nav-link <%= typeof page !== 'undefined' && page === 'veiculos' ? 'active' : 'text-white' %>">
+                                <i class="bi bi-truck me-2"></i> Veículos
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/motoristas"
+                                class="nav-link <%= typeof page !== 'undefined' && page === 'motoristas' ? 'active' : 'text-white' %>">
+                                <i class="bi bi-person-badge me-2"></i> Motoristas
+                            </a>
+                        </li>
+                        <% } %>
+
+                            <li>
+                                <a href="/movimentacoes"
+                                    class="nav-link <%= typeof page !== 'undefined' && page === 'movimentacoes' ? 'active' : 'text-white' %>">
+                                    <i class="bi bi-arrow-left-right me-2"></i> Saída/Chegada
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/abastecimentos"
+                                    class="nav-link <%= typeof page !== 'undefined' && page === 'abastecimentos' ? 'active' : 'text-white' %>">
+                                    <i class="bi bi-fuel-pump me-2"></i> Abastecimento
+                                </a>
+                            </li>
+
+                            <% if (user && (user.perfil==='admin' || user.perfil==='operador' )) { %>
+                                <li>
+                                    <a href="/relatorios"
+                                        class="nav-link <%= typeof page !== 'undefined' && page === 'relatorios' ? 'active' : 'text-white' %>">
+                                        <i class="bi bi-file-earmark-pdf me-2"></i> Relatórios
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/multas"
+                                        class="nav-link <%= typeof page !== 'undefined' && page === 'multas' ? 'active' : 'text-white' %>">
+                                        <i class="bi bi-exclamation-triangle me-2"></i> Multas
+                                    </a>
+                                </li>
+                                <% } %>
+                </ul>
+                <hr>
+                <div class="dropdown">
+                    <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
+                        id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle me-2 fs-4"></i>
+                        <strong>
+                            <%= typeof user !=='undefined' && user ? user.nome : 'Usuário' %>
+                        </strong>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser1">
+                        <% if (typeof user !=='undefined' && user && user.perfil==='admin' ) { %>
+                            <li><a class="dropdown-item" href="/usuarios">Gestão de Usuários</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <% } %>
+                                <li><a class="dropdown-item" href="/logout">Sair</a></li>
+                    </ul>
+                </div>
+                <div class="text-center mt-3">
+                    <small class="text-muted">v1.1</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content flex-grow-1 w-100 overflow-auto">
+            <%- body %>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

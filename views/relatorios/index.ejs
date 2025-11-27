@@ -1,0 +1,87 @@
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card card-custom">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="bi bi-file-earmark-pdf me-2"></i>Gerar Relatórios</h4>
+                </div>
+                <div class="card-body">
+                    <form action="/relatorios/gerar" method="POST" target="_blank">
+                        <div class="mb-4">
+                            <label for="tipo" class="form-label">Tipo de Relatório</label>
+                            <select class="form-select" id="tipo" name="tipo" required onchange="toggleFilters()">
+                                <option value="">Selecione...</option>
+                                <option value="motorista">Por Motorista (Movimentações e Abastecimentos)</option>
+                                <option value="veiculo">Por Veículo (Histórico Completo)</option>
+                                <option value="abastecimento">Geral de Abastecimentos</option>
+                            </select>
+                        </div>
+
+                        <!-- Filtro Motorista -->
+                        <div class="mb-3 filter-section" id="filter-motorista" style="display: none;">
+                            <label for="motorista_id" class="form-label">Selecione o Motorista</label>
+                            <select class="form-select" id="motorista_id" name="motorista_id">
+                                <% motoristas.forEach(m=> { %>
+                                    <option value="<%= m.id %>">
+                                        <%= m.nome %>
+                                    </option>
+                                    <% }) %>
+                            </select>
+                        </div>
+
+                        <!-- Filtro Veículo -->
+                        <div class="mb-3 filter-section" id="filter-veiculo" style="display: none;">
+                            <label for="veiculo_id" class="form-label">Selecione o Veículo</label>
+                            <select class="form-select" id="veiculo_id" name="veiculo_id">
+                                <% veiculos.forEach(v=> { %>
+                                    <option value="<%= v.id %>">
+                                        <%= v.placa %> - <%= v.modelo %>
+                                    </option>
+                                    <% }) %>
+                            </select>
+                        </div>
+
+                        <!-- Filtro Data -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="data_inicio" class="form-label">Data Início</label>
+                                <input type="date" class="form-control" id="data_inicio" name="data_inicio" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="data_fim" class="form-label">Data Fim</label>
+                                <input type="date" class="form-control" id="data_fim" name="data_fim" required>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-download me-2"></i> Baixar PDF
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Definir datas padrão (início do mês até hoje)
+    const hoje = new Date();
+    const inicioMes = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+
+    document.getElementById('data_fim').valueAsDate = hoje;
+    document.getElementById('data_inicio').valueAsDate = inicioMes;
+
+    function toggleFilters() {
+        const tipo = document.getElementById('tipo').value;
+        const sections = document.querySelectorAll('.filter-section');
+        sections.forEach(s => s.style.display = 'none');
+
+        if (tipo === 'motorista') {
+            document.getElementById('filter-motorista').style.display = 'block';
+        } else if (tipo === 'veiculo') {
+            document.getElementById('filter-veiculo').style.display = 'block';
+        }
+    }
+</script>

@@ -1,0 +1,41 @@
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card card-custom">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">Editar Motorista</h4>
+                </div>
+                <div class="card-body">
+                    <form action="/motoristas/<%= motorista.id %>?_method=PUT" method="POST">
+                        <div class="mb-3">
+                            <label for="nome" class="form-label">Nome Completo</label>
+                            <input type="text" class="form-control" id="nome" name="nome" value="<%= motorista.nome %>"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cnh" class="form-label">Número da CNH</label>
+                            <input type="text" class="form-control" id="cnh" name="cnh" value="<%= motorista.cnh %>"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="validade_cnh" class="form-label">Validade da CNH</label>
+                            <input type="date" class="form-control" id="validade_cnh" name="validade_cnh"
+                                value="<%= motorista.validade_cnh %>" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="ativo" class="form-label">Status</label>
+                            <select class="form-select" id="ativo" name="ativo">
+                                <option value="1" <%=motorista.ativo==1 ? 'selected' : '' %>>Ativo</option>
+                                <option value="0" <%=motorista.ativo==0 ? 'selected' : '' %>>Inativo</option>
+                            </select>
+                        </div>
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="/motoristas" class="btn btn-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-success">Atualizar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

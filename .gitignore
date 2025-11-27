@@ -1,0 +1,21 @@
+# Dependências
+node_modules/
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+
+# Banco de Dados (SQLite não deve ir para o Git se tiver dados reais)
+database/*.db
+
+# Uploads (Manter a pasta, mas não os arquivos)
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Variáveis de Ambiente
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

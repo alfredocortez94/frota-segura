@@ -1,0 +1,45 @@
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card card-custom">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">Editar Usuário</h4>
+                </div>
+                <div class="card-body">
+                    <form action="/usuarios/<%= usuario.id %>?_method=PUT" method="POST">
+                        <div class="mb-3">
+                            <label for="nome" class="form-label">Nome Completo</label>
+                            <input type="text" class="form-control" id="nome" name="nome" value="<%= usuario.nome %>"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="login" class="form-label">Login</label>
+                            <input type="text" class="form-control" id="login" name="login" value="<%= usuario.login %>"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="senha" class="form-label">Nova Senha (Opcional)</label>
+                            <input type="password" class="form-control" id="senha" name="senha"
+                                placeholder="Deixe em branco para manter a atual">
+                        </div>
+                        <div class="mb-3">
+                            <label for="perfil" class="form-label">Perfil</label>
+                            <select class="form-select" id="perfil" name="perfil" required>
+                                <option value="operador" <%=usuario.perfil==='operador' ? 'selected' : '' %>>Operador
+                                </option>
+                                <option value="motorista" <%=usuario.perfil==='motorista' ? 'selected' : '' %>>Motorista
+                                </option>
+                                <option value="admin" <%=usuario.perfil==='admin' ? 'selected' : '' %>>Administrador
+                                </option>
+                            </select>
+                        </div>
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="/usuarios" class="btn btn-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

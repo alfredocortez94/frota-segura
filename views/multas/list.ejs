@@ -1,0 +1,98 @@
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Gestão de Multas</h2>
+        <a href="/multas/nova" class="btn btn-danger"><i class="bi bi-exclamation-circle"></i> Nova Multa</a>
+    </div>
+
+    <div class="card card-custom mb-4">
+        <div class="card-body">
+            <form action="/multas" method="GET" class="d-flex gap-2">
+                <input type="text" name="q" class="form-control"
+                    placeholder="Buscar por placa, motorista ou descrição..."
+                    value="<%= typeof query !== 'undefined' ? query : '' %>">
+                <button type="submit" class="btn btn-outline-danger"><i class="bi bi-search"></i> Buscar</button>
+                <% if (typeof query !=='undefined' && query) { %>
+                    <a href="/multas" class="btn btn-outline-secondary" title="Limpar Busca"><i
+                            class="bi bi-x-lg"></i></a>
+                    <% } %>
+            </form>
+        </div>
+    </div>
+
+    <div class="card card-custom">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Data</th>
+                            <th>Veículo</th>
+                            <th>Motorista</th>
+                            <th>Descrição</th>
+                            <th>Valor</th>
+                            <th>Pontos</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (multas.length> 0) { %>
+                            <% multas.forEach(m=> { %>
+                                <tr>
+                                    <td>
+                                        <%= new Date(m.data_infracao).toLocaleDateString('pt-BR') %>
+                                    </td>
+                                    <td><strong>
+                                            <%= m.placa %>
+                                        </strong><br><small class="text-muted">
+                                            <%= m.modelo %>
+                                        </small></td>
+                                    <td>
+                                        <%= m.motorista_nome %>
+                                    </td>
+                                    <td>
+                                        <%= m.descricao %>
+                                    </td>
+                                    <td>R$ <%= m.valor.toFixed(2) %>
+                                    </td>
+                                    <td>
+                                        <%= m.pontos %>
+                                    </td>
+                                    <td>
+                                        <% if (m.status_pagamento==='pago' ) { %>
+                                            <span class="badge bg-success">Pago</span>
+                                            <% } else { %>
+                                                <span class="badge bg-warning text-dark">Pendente</span>
+                                                <% } %>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex gap-2">
+                                            <% if (m.arquivo_path) { %>
+                                                <a href="/uploads/<%= m.arquivo_path %>" target="_blank"
+                                                    class="btn btn-sm btn-outline-info" title="Ver Foto"><i
+                                                        class="bi bi-eye"></i></a>
+                                                <% } %>
+                                                    <a href="/multas/<%= m.id %>/editar"
+                                                        class="btn btn-sm btn-outline-primary" title="Editar"><i
+                                                            class="bi bi-pencil"></i></a>
+                                                    <form action="/multas/<%= m.id %>?_method=DELETE" method="POST"
+                                                        onsubmit="return confirm('Tem certeza que deseja excluir esta multa?');">
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                            title="Excluir"><i class="bi bi-trash"></i></button>
+                                                    </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                                    <% } else { %>
+                                        <tr>
+                                            <td colspan="8" class="text-center py-4 text-muted">Nenhuma multa
+                                                registrada.</td>
+                                        </tr>
+                                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

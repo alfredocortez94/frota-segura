@@ -1,0 +1,72 @@
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card card-custom">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Registrar Abastecimento</h4>
+                </div>
+                <div class="card-body">
+                    <form action="/abastecimentos" method="POST">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="veiculo_id" class="form-label">Veículo</label>
+                                <select class="form-select" id="veiculo_id" name="veiculo_id" required
+                                    onchange="updateKm(this)">
+                                    <option value="">Selecione...</option>
+                                    <% veiculos.forEach(v=> { %>
+                                        <option value="<%= v.id %>" data-km="<%= v.km_atual %>">
+                                            <%= v.placa %> - <%= v.modelo %> (Atual: <%= v.km_atual %> km)
+                                        </option>
+                                        <% }) %>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="motorista_id" class="form-label">Motorista</label>
+                                <select class="form-select" id="motorista_id" name="motorista_id" required>
+                                    <option value="">Selecione...</option>
+                                    <% motoristas.forEach(m=> { %>
+                                        <option value="<%= m.id %>">
+                                            <%= m.nome %>
+                                        </option>
+                                        <% }) %>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label for="litros" class="form-label">Litros</label>
+                                <input type="number" step="0.01" class="form-control" id="litros" name="litros"
+                                    required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="valor_total" class="form-label">Valor Total (R$)</label>
+                                <input type="number" step="0.01" class="form-control" id="valor_total"
+                                    name="valor_total" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="km_momento" class="form-label">KM no Abastecimento</label>
+                                <input type="number" class="form-control" id="km_momento" name="km_momento" required>
+                                <div class="form-text">Deve ser >= KM atual do veículo.</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="/abastecimentos" class="btn btn-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-success">Salvar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateKm(select) {
+        const option = select.options[select.selectedIndex];
+        const km = option.getAttribute('data-km');
+        if (km) {
+            document.getElementById('km_momento').value = km;
+            document.getElementById('km_momento').min = km;
+        }
+    }
+</script>

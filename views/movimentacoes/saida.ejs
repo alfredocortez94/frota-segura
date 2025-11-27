@@ -1,0 +1,64 @@
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card card-custom border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="bi bi-arrow-right-circle me-2"></i>Registrar Saída</h4>
+                </div>
+                <div class="card-body">
+                    <form action="/movimentacoes/saida" method="POST">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="veiculo_id" class="form-label">Veículo (Disponíveis)</label>
+                                <select class="form-select" id="veiculo_id" name="veiculo_id" required
+                                    onchange="updateKm(this)">
+                                    <option value="">Selecione...</option>
+                                    <% veiculos.forEach(v=> { %>
+                                        <option value="<%= v.id %>" data-km="<%= v.km_atual %>">
+                                            <%= v.placa %> - <%= v.modelo %> (<%= v.km_atual %> km)
+                                        </option>
+                                        <% }) %>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="motorista_id" class="form-label">Motorista</label>
+                                <select class="form-select" id="motorista_id" name="motorista_id" required>
+                                    <option value="">Selecione...</option>
+                                    <% motoristas.forEach(m=> { %>
+                                        <option value="<%= m.id %>">
+                                            <%= m.nome %>
+                                        </option>
+                                        <% }) %>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="km_saida" class="form-label">KM Saída</label>
+                                <input type="number" class="form-control" id="km_saida" name="km_saida" required
+                                    readonly>
+                                <div class="form-text">Preenchido automaticamente.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="destino" class="form-label">Destino</label>
+                                <input type="text" class="form-control" id="destino" name="destino"
+                                    placeholder="Ex: Centro de Distribuição" required>
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Confirmar Saída</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateKm(select) {
+        const option = select.options[select.selectedIndex];
+        const km = option.getAttribute('data-km');
+        document.getElementById('km_saida').value = km || '';
+    }
+</script>
