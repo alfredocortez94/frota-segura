@@ -2,59 +2,49 @@ const express = require('express');
 const router = express.Router();
 const db = require('../database/db');
 
-// Helper para transformar db.all em Promise
-const dbQuery = (sql) => {
-    return new Promise((resolve, reject) => {
-        db.all(sql, (err, rows) => {
-            if (err) reject(err);
-            else resolve(rows);
-        });
-    });
-};
-
 // Dashboard
 router.get('/', async (req, res) => {
     try {
         const results = await Promise.all([
-            dbQuery("SELECT COUNT(*) as count FROM veiculos"), // 0: Total
-            dbQuery("SELECT COUNT(*) as count FROM veiculos WHERE status = 'disponivel'"), // 1: Disponiveis
-            dbQuery("SELECT COUNT(*) as count FROM veiculos WHERE status = 'em_rota'"), // 2: Em Rota
-            dbQuery("SELECT COUNT(*) as count FROM veiculos WHERE status = 'manutencao'"), // 3: Manutencao
-            dbQuery(`
+            db.query("SELECT COUNT(*) as count FROM veiculos"), // 0: Total
+            db.query("SELECT COUNT(*) as count FROM veiculos WHERE status = 'disponivel'"), // 1: Disponiveis
+            db.query("SELECT COUNT(*) as count FROM veiculos WHERE status = 'em_rota'"), // 2: Em Rota
+            db.query("SELECT COUNT(*) as count FROM veiculos WHERE status = 'manutencao'"), // 3: Manutencao
+            db.query(`
                 SELECT v.modelo, v.placa, v.km_atual, v.km_proxima_troca_oleo 
                 FROM veiculos v 
                 ORDER BY (v.km_proxima_troca_oleo - v.km_atual) ASC 
                 LIMIT 5
             `), // 4: Proximas Trocas
-            dbQuery(`
+            db.query(`
                 SELECT v.placa, SUM(a.valor_total) as total 
                 FROM abastecimentos a 
                 JOIN veiculos v ON a.veiculo_id = v.id 
-                WHERE date(a.data) >= date('now', '-30 days') 
-                GROUP BY v.id 
+                WHERE a.data >= CURRENT_DATE - INTERVAL '30 days'
+                GROUP BY v.placa 
                 ORDER BY total DESC 
                 LIMIT 5
             `), // 5: Top Gastos
-            dbQuery(`
-                SELECT strftime('%Y-%m', data) as mes, SUM(valor_total) as total 
+            db.query(`
+                SELECT TO_CHAR(data, 'YYYY-MM') as mes, SUM(valor_total) as total 
                 FROM abastecimentos 
-                WHERE date(data) >= date('now', '-6 months') 
+                WHERE data >= CURRENT_DATE - INTERVAL '6 months'
                 GROUP BY mes 
                 ORDER BY mes ASC
             `) // 6: Gastos Mensais
         ]);
 
         const stats = {
-            total: results[0][0].count,
-            disponiveis: results[1][0].count,
-            emRota: results[2][0].count,
-            manutencao: results[3][0].count
+            total: results[0].rows[0].count,
+            disponiveis: results[1].rows[0].count,
+            emRota: results[2].rows[0].count,
+            manutencao: results[3].rows[0].count
         };
 
-        const proximasTrocas = results[4];
+        const proximasTrocas = results[4].rows;
         const charts = {
-            topGastos: results[5],
-            gastosMensais: results[6]
+            topGastos: results[5].rows,
+            gastosMensais: results[6].rows
         };
 
         // Renderiza primeiro o conteúdo (index)
