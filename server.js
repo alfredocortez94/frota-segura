@@ -11,7 +11,7 @@ const { isAuthenticated, isManager } = require('./middleware/auth');
 
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Configuração do EJS
 app.set('view engine', 'ejs');
