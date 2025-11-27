@@ -32,10 +32,5 @@ Bem-vindo ao **Frota Segura**, um sistema leve e eficiente para gerenciamento de
 Para um guia detalhado de como implantar este sistema na rede da sua empresa, consulte o arquivo:
 👉 [Guia de Implantação](docs/guia_implantacao.md)
 
-## 👤 Credenciais Padrão
-
-*   **Usuário**: `admin`
-*   **Senha**: `admin`
-
 ---
 Desenvolvido para otimizar a gestão da sua frota.
